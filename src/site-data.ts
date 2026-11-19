@@ -1,3 +1,4 @@
+import {blogPosts} from './blog-data';
 export const SITE = 'https://www.agroarkafla.com';
 export const PHONE = '5542999586858';
 export const INSTAGRAM = 'https://www.instagram.com/agroarkafla/';
@@ -14,7 +15,7 @@ export const images = {
 export const cities = ['Castro','Carambeí','Ponta Grossa','Piraí do Sul','Tibagi','Telêmaco Borba','Jaguariaíva','Sengés','Curitiba','Campo Largo','Palmeira','Irati','Prudentópolis','Arapoti'];
 export const slug = (s:string)=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,'-');
 export const wa = (message:string,phone=PHONE)=>'https://wa.me/'+phone+'?text='+encodeURIComponent(message);
-export const nav = [['/','Início'],['/quem-somos','Quem somos'],['/atividades','Atividades'],['/logistica','Logística'],['/galeria','Galeria'],['/contato','Contato']];
+export const nav = [['/','Início'],['/quem-somos','Quem somos'],['/atividades','Atividades'],['/logistica','Logística'],['/galeria','Galeria'],['/blog','Blog'],['/contato','Contato']];
 export type Meta = { title:string; description:string; heading:string; eyebrow:string; noindex?:boolean };
 export const pages:Record<string,Meta> = {
  '/':{title:'Agro Arkafla | Agricultura e pecuária em Castro, PR',description:'Conheça a Agro Arkafla, as fazendas Fundamento e Karina, a produção agrícola, o gado Holandês e a silagem pré-secada em Castro, Paraná.',heading:'Raízes no campo. Olhar para o futuro.',eyebrow:'Castro · Paraná · Campos Gerais'},
@@ -24,9 +25,11 @@ export const pages:Record<string,Meta> = {
  '/galeria':{title:'Galeria de fotos da Agro Arkafla | Castro, PR',description:'Registros da Agro Arkafla: gado Holandês, lavouras, silagem e silvicultura. Veja fotos das atividades e acompanhe o perfil oficial no Instagram.',heading:'O campo, em cada detalhe.',eyebrow:'Galeria de registros'},
  '/contato':{title:'Contato e WhatsApp | Agro Arkafla em Castro, PR',description:'Fale com o administrativo, Fazenda Karina, Fazenda Fundamento, financeiro e compras da Agro Arkafla. Escritório em Castro, Paraná.',heading:'Vamos conversar sobre o que você precisa.',eyebrow:'Contato direto'},
  '/silagem-pre-secada':{title:'Silagem pré-secada de aveia e azevém | Agro Arkafla',description:'Informações sobre a silagem pré-secada da Agro Arkafla em Castro, PR. Consulte disponibilidade, quantidade, armazenamento e logística com a equipe.',heading:'Silagem pré-secada. Uma conversa que começa no campo.',eyebrow:'Produção agrícola'},
+ '/blog':{title:'Blog da Agro Arkafla | Fazenda Fundamento e Fazenda Karina',description:'Matérias sobre pecuária leiteira, gado Holandês, silagem e decisões no campo. Leituras do Grupo Arkafla, em Castro, Paraná.',heading:'Caderno de Campo',eyebrow:'Blog · Agro Arkafla'},
  '/privacidade':{title:'Privacidade e uso de dados | Agro Arkafla',description:'Saiba como funcionam os contatos pelo WhatsApp, os links externos e o carregamento opcional de vídeos neste site da Agro Arkafla.',heading:'Privacidade com clareza.',eyebrow:'Informações do site'},
  '/termos':{title:'Informações de uso do site | Agro Arkafla',description:'Informações sobre o conteúdo institucional, consultas comerciais e links externos do site da Agro Arkafla.',heading:'Informações sobre o uso do site.',eyebrow:'Transparência'}
 };
+for(const post of blogPosts) pages[post.path]={title:post.title+' | Agro Arkafla',description:post.summary,heading:post.title,eyebrow:post.category};
 for(const city of cities) pages['/localidade/'+slug(city)]={title:city==='Castro'?'Agro Arkafla em Castro, PR | Fazendas e contatos':'Consulte a Agro Arkafla a partir de '+city+' | Paraná',description:'Informações para quem está em '+city+' e deseja falar com a Agro Arkafla, sediada em Castro. Consulte produtos, disponibilidade e condições de logística.',heading:city==='Castro'?'Nossa base em Castro, nos Campos Gerais.':'Está em '+city+'? Converse com a Agro Arkafla.',eyebrow:'Conexão regional'};
 export const notFound:Meta={title:'Página não encontrada | Agro Arkafla',description:'O endereço informado não foi encontrado. Acesse as atividades ou entre em contato com a Agro Arkafla.',heading:'Este caminho não leva a uma página.',eyebrow:'Erro 404',noindex:true};
 export const faqs = [

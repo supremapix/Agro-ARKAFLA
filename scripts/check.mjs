@@ -9,6 +9,16 @@ for(const f of files){const html=await fs.readFile(f,'utf8');const $=load(html);
  for(const e of $('input:not([type=hidden]),select,textarea').toArray()){const id=$(e).attr('id');assert.ok(id&&$('label').toArray().some(l=>$(l).attr('for')===id),f+' unlabeled form');}
 }
 const og=await sharp('dist/og-agro-arkafla.png').metadata();assert.equal(og.width,1200);assert.equal(og.height,630);
+const blogIndex=load(await fs.readFile('dist/blog.html','utf8'));
+assert.equal(blogIndex('.blog-index article').length,3);
+for(const card of blogIndex('.blog-index article a').toArray()){
+ const articlePath=blogIndex(card).attr('href');const article=load(await fs.readFile('dist'+articlePath+'.html','utf8'));
+ assert.equal(article('link[rel=canonical]').attr('href'),'https://www.agroarkafla.com'+articlePath);
+ assert.match(article('.blog-cover figcaption').text(),/Imagem ilustrativa gerada por IA/);
+ const pic=article('.blog-cover img').attr('src');assert.ok(pic?.startsWith('/images/blog/'));
+ const info=await sharp('dist'+pic).metadata();assert.equal(info.format,'webp');assert.equal(info.width,1200);assert.equal(info.height,675);assert.ok((await fs.stat('dist'+pic)).size<250000,'blog cover size budget');
+ assert.ok(article('script[type="application/ld+json"]').toArray().some(e=>JSON.parse(article(e).text())['@graph'].some(node=>node['@type']==='BlogPosting')));
+}
 const manifest=JSON.parse(await fs.readFile('dist/site.webmanifest','utf8'));assert.equal(manifest.name,'Agro Arkafla');for(const i of manifest.icons){const m=await sharp('dist'+i.src).metadata();assert.equal(i.sizes,m.width+'x'+m.height);}
 assert.match(await fs.readFile('dist/404.html','utf8'),/noindex/);
 const sitemap=await fs.readFile('dist/sitemap.xml','utf8');assert.equal((sitemap.match(/<loc>/g)||[]).length,files.length-1);assert.ok(!sitemap.includes('/404'));
