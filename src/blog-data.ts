@@ -113,6 +113,47 @@ export const blogPosts:BlogPost[] = [
     "image": "/images/blog/genetica-rebanho.webp",
     "imageWidth": 1200,
     "imageHeight": 675
+  },
+  {
+    "slug": "silvicultura-eucalipto-e-pinus-em-castro",
+    "category": "Silvicultura · Agro Arkafla",
+    "title": "Silvicultura em Castro: eucalipto e pinus nos Campos Gerais",
+    "summary": "Como a Agro Arkafla apresenta a frente de silvicultura em Castro, Paraná, ao lado da agricultura e da pecuária leiteira, e como falar com a equipe.",
+    "asset": "silagem-campo",
+    "alt": "Área rural produtiva nos Campos Gerais do Paraná",
+    "sections": [
+      ["A terceira frente da Agro Arkafla", "Além da agricultura da Fazenda Karina e da pecuária leiteira da Fazenda Fundamento, a Agro Arkafla mantém a silvicultura como uma de suas três frentes de atividade em Castro, no Paraná. O cultivo de eucalipto e pinus compõe as atividades produtivas da empresa nos Campos Gerais, região conhecida pela combinação de lavouras, pecuária leiteira e florestas plantadas."],
+      ["Por que floresta plantada entra no planejamento", "Em propriedades dos Campos Gerais, áreas de eucalipto e pinus costumam fazer parte de um planejamento de longo prazo: ocupam glebas específicas, diversificam a renda da fazenda e convivem com a produção de grãos, forragens e leite. Na Agro Arkafla, essa frente é apresentada como parte do mesmo conjunto produtivo, e não como atividade isolada."],
+      ["O que perguntar à equipe", "Se você procura informações sobre a silvicultura da Agro Arkafla, informe sua cidade, o que procura e a finalidade do material ou da conversa. Disponibilidade, características, condições comerciais e logística são confirmadas diretamente pela equipe, sem compromisso. O canal inicial é o administrativo, pelo WhatsApp (42) 99958-6858 ou pelo e-mail adm@agroarkafla.com.br."],
+      ["Conheça as outras frentes", "Quem chega pela silvicultura também pode conhecer a produção agrícola e a silagem pré-secada da Fazenda Karina e o gado Holandês da Fazenda Fundamento. As três frentes ajudam a entender a Agro Arkafla como uma agropecuária familiar de Castro, com escritório na Rua do Rosário, 130, no Centro."]
+    ],
+    "related": ["/atividades", "Conhecer as atividades"],
+    "source": ["Atividades da Agro Arkafla", "https://www.agroarkafla.com/atividades"],
+    "path": "/blog/silvicultura-eucalipto-e-pinus-em-castro",
+    "image": "/images/blog/silvicultura-castro.webp",
+    "imageWidth": 1200,
+    "imageHeight": 675
+  },
+  {
+    "slug": "silagem-pre-secada-aveia-ou-azevem",
+    "category": "Agricultura · Fazenda Karina",
+    "title": "Silagem pré-secada de aveia ou azevém: como comparar",
+    "summary": "Aveia e azevém são as forragens de inverno da silagem pré-secada apresentada pela Fazenda Karina, em Castro. Veja o que comparar antes de consultar.",
+    "asset": "rebanho-holandes",
+    "alt": "Rebanho leiteiro em área rural do Paraná",
+    "sections": [
+      ["Duas forragens de inverno nos Campos Gerais", "A Fazenda Karina, frente agrícola da Agro Arkafla em Castro, apresenta silagem pré-secada de aveia e de azevém. As duas são culturas de inverno muito usadas nos Campos Gerais para produzir forragem conservada, mas são materiais distintos: a escolha depende do objetivo da dieta, do lote disponível e da avaliação do seu nutricionista."],
+      ["O que comparar além do preço", "Ao comparar aveia e azevém, peça à equipe as características do lote, a apresentação do material e a unidade de venda. Se houver informação técnica do lote, compartilhe com quem formula a dieta do rebanho. Comparar apenas o preço por fardo, sem olhar o material e o uso planejado, costuma levar a decisões ruins na alimentação do gado leiteiro."],
+      ["Quantidade, destino e logística", "Informe a quantidade aproximada, o município de destino e quando pretende receber ou retirar. A Agro Arkafla atende consultas a partir de Castro e de cidades dos Campos Gerais como Carambeí, Ponta Grossa, Piraí do Sul e Tibagi, sempre com disponibilidade e transporte confirmados pela equipe antes de qualquer compromisso."],
+      ["Fale com a Fazenda Karina", "Para consultar silagem pré-secada de aveia ou azevém, fale direto com a Fazenda Karina pelo WhatsApp (42) 99958-6492 ou pelo e-mail faz.karina@agroarkafla.com.br. Separe material desejado, quantidade e cidade: com essas três informações, a equipe responde com muito mais precisão."]
+    ],
+    "related": ["/silagem-pre-secada", "Ver página da silagem"],
+    "source": ["Silagem pré-secada na Agro Arkafla", "https://www.agroarkafla.com/silagem-pre-secada"],
+    "path": "/blog/silagem-pre-secada-aveia-ou-azevem",
+    "image": "/images/blog/silagem-aveia-azevem.webp",
+    "imageWidth": 1200,
+    "imageHeight": 675
   }
 ];
+
 export const findBlogPost=(path:string)=>blogPosts.find(a=>a.path===path);

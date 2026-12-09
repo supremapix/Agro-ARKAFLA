@@ -38,6 +38,6 @@ for(const route of [...Object.keys(pages),'/404']){
  await fs.writeFile(outfile,template.replace('<!--app-head-->',head).replace('<!--app-html-->',renderToString(<App path={route}/>)));
 }
 const routes=Object.keys(pages);
-await fs.writeFile('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+routes.map(r=>'<url><loc>'+SITE+(r==='/'?'/':r)+'</loc></url>').join('')+'</urlset>');
+await fs.writeFile('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+routes.map(r=>'<url><loc>'+SITE+(r==='/'?'/':r)+'</loc><lastmod>'+new Date().toISOString().slice(0,10)+'</lastmod></url>').join('')+'</urlset>');
 await fs.writeFile('dist/robots.txt','User-agent: *\nAllow: /\nSitemap: '+SITE+'/sitemap.xml\n');
 console.log('Prerendered '+(routes.length+1)+' HTML pages with unique metadata and structured data.');
