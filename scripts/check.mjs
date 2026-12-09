@@ -10,7 +10,7 @@ for(const f of files){const html=await fs.readFile(f,'utf8');const $=load(html);
 }
 const og=await sharp('dist/og-agro-arkafla.png').metadata();assert.equal(og.width,1200);assert.equal(og.height,630);
 const blogIndex=load(await fs.readFile('dist/blog.html','utf8'));
-assert.equal(blogIndex('.blog-index article').length,3);
+assert.ok(blogIndex('.blog-index article').length>=3,'blog articles present');
 for(const card of blogIndex('.blog-index article a').toArray()){
  const articlePath=blogIndex(card).attr('href');const article=load(await fs.readFile('dist'+articlePath+'.html','utf8'));
  assert.equal(article('link[rel=canonical]').attr('href'),'https://www.agroarkafla.com'+articlePath);

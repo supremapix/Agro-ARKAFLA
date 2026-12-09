@@ -8,7 +8,9 @@ import {SITE,images,pages,notFound,faqs} from '../src/site-data';
 import {blogPosts,findBlogPost} from '../src/blog-data';
 await fs.mkdir('dist/images/blog',{recursive:true});
 for(const post of blogPosts){
- await sharp('content/blog-images/'+post.asset+'.png').resize(post.imageWidth,post.imageHeight,{fit:'cover',position:'centre'}).webp({quality:80}).toFile('dist'+post.image);
+ const pngPath='content/blog-images/'+post.asset+'.png';
+ const source=await fs.access(pngPath).then(()=>pngPath).catch(async()=>Buffer.from(await fs.readFile('content/blog-images/'+post.asset+'.b64','utf8'),'base64'));
+ await sharp(source).resize(post.imageWidth,post.imageHeight,{fit:'cover',position:'centre'}).webp({quality:80}).toFile('dist'+post.image);
 }
 const template=await fs.readFile('dist/index.html','utf8');
 const esc=(s:string)=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
@@ -25,6 +27,7 @@ for(const route of [...Object.keys(pages),'/404']){
  ];
  if(route!=='/')graph.push({'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Início',item:SITE+'/'},{'@type':'ListItem',position:2,name:meta.title.split('|')[0].trim(),item:url}]});
  if(post)graph.push({'@type':'BlogPosting','@id':url+'#article',url,headline:post.title,description:post.summary,image:socialImage,inLanguage:'pt-BR',datePublished:'2026-11-19',author:{'@id':SITE+'/#organization'},publisher:{'@id':SITE+'/#organization'},mainEntityOfPage:{'@id':url+'#webpage'}});
+ if(post)graph.push({'@type':'FAQPage',mainEntity:post.faqs.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))});
  if(route==='/')graph.push({'@type':'FAQPage',mainEntity:faqs.map(f=>({'@type':'Question',name:f.q,acceptedAnswer:{'@type':'Answer',text:f.a}}))});
  const head='<title>'+esc(meta.title)+'</title>\n'+
  '<meta name="description" content="'+esc(meta.description)+'"/>\n'+
